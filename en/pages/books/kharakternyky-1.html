@@ -41,8 +41,7 @@
    const t=line.trim(),day=t.match(/^Day\s+(\d+)\b(.*)$/i);
    if(day){
     if(current)sections.push(current);
-    const suffix=(day[2]||"").replace(/\s*\(\s*[\d\s.,+]+\s*\)\s*\.?\s*$/,"").trim();
-    current={title:"Day "+day[1]+suffix,day:Number(day[1]),epilogue:false};
+    current={title:"Day "+day[1],day:Number(day[1]),epilogue:false};
    }else if(top.test(t)){
     if(current)sections.push(current);
     current={title:t,day:t==="Єпілог"?0:-1,epilogue:t==="Єпілог"};

@@ -135,8 +135,7 @@
    const t=line.trim(),day=t.match(/^День\s+(\d+)\b(.*)$/i),top=/^Єпілог$/i;
    if(day){
     if(current)sections.push(current);
-    const suffix=(day[2]||"").replace(/\s*\(\s*[\d\s.,+]+\s*\)\s*\.?\s*$/,"").trim();
-    current={title:"День "+day[1]+suffix,day:Number(day[1]),epilogue:false};
+    current={title:"День "+day[1],day:Number(day[1]),epilogue:false};
    }else if(top.test(t)){
     if(current)sections.push(current);
     current={title:t,day:0,epilogue:true};
