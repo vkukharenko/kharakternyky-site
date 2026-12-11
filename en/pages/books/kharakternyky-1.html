@@ -42,9 +42,6 @@
    if(day){
     if(current)sections.push(current);
     current={title:"Day "+day[1],day:Number(day[1]),epilogue:false};
-   }else if(top.test(t)){
-    if(current)sections.push(current);
-    current={title:t,day:t==="Єпілог"?0:-1,epilogue:t==="Єпілог"};
    }
   }
   if(current)sections.push(current);list.replaceChildren();
