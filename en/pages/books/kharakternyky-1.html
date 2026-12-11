@@ -35,17 +35,17 @@
 (async function(){
  const list=document.getElementById("book-chapter-list");if(!list)return;
  try{
-  const response=await fetch("kharakternyky-1-text/character-book-1-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
-  const raw=(await response.text()).replace(/^\uFEFF/,""),sections=[];let current=null;
+  const response=await fetch("../../../pages/books/kharakternyky-1-text/character-book-1-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
+  const raw=(await response.text()).replace(/^\uFEFF/,""),sections=[],seen=new Set();
   for(const line of raw.split(/\r?\n/)){
-   const t=line.trim(),day=t.match(/^Day\s+(\d+)\b(.*)$/i);
+   const t=line.trim(),day=t.match(/^День\s+(\d+)\b/i);
    if(day){
-    if(current)sections.push(current);
-    current={title:"Day "+day[1],day:Number(day[1]),epilogue:false};
+    const number=Number(day[1]);
+    if(!seen.has(number)){seen.add(number);sections.push({title:"Day "+number,day:number,epilogue:false});}
    }
   }
-  if(current)sections.push(current);list.replaceChildren();
-  for(const part of sections){
+  list.replaceChildren();
+   for(const part of sections){
    if(part.day===-1){const heading=document.createElement("h3");heading.className="chapter-period";heading.textContent=part.title;list.appendChild(heading);continue;}
    const details=document.createElement("details");details.className="chapter-accordion";
    const summary=document.createElement("summary");summary.textContent=part.epilogue?"Єпілог — Захоплення планети":part.title;
