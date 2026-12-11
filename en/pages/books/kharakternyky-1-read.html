@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kharakternyky — The Beginning — Read Book 1</title><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../css/books.css">
+<style>
+.reader{width:min(900px,92%);margin:0 auto;padding:48px 0 90px;color:#d0d5da}.reader h1{color:#e8edf1;font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.reader .reader-intro{color:#929ba3;margin-bottom:36px}.reader .back-link{display:inline-block;margin:24px 0;color:#d8bd7d;text-decoration:none}
+.reader-content{font-size:18px;line-height:1.9}.reader-content h2{color:#e0c27b;font-size:clamp(24px,4vw,32px);margin:52px 0 22px;padding-bottom:12px;border-bottom:1px solid #394149}
+.reader-content h3{color:#e8edf1;font-size:21px;margin:30px 0 14px}.reader-content p{margin:0 0 1.15em;white-space:pre-wrap}
+.reader-content .scene-break{border:0;border-top:1px solid #394149;width:28%;margin:34px auto}
+@media(max-width:700px){.reader{padding-top:32px}.reader-content{font-size:16px;line-height:1.8}}
+</style></head><body>
+<header class="inner-header nav-only-header"><nav class="nav"><a class="logo" href="../../index.html">KHARAKTERNYKY</a><div class="nav-links"><a href="../books.html">Books</a><a href="../universe.html">Universe</a><a href="../technology.html">Technology</a><a href="../characters.html">Characters</a><a href="../gallery.html">Gallery</a><a href="../author.html">Author</a><a href="../../../pages/books/kharakternyky-1-read.html" lang="uk">UK</a></div></nav></header>
+<main class="reader"><a class="back-link" href="kharakternyky-1.html">← Back to the book</a><h1>The Beginning — Book 1</h1>
+<p class="reader-intro">English translation excerpts currently available. The complete Ukrainian text is available on the Ukrainian reading page.</p>
+<article id="reader-content" class="reader-content"><p>Loading text…</p></article></main>
+<script>
+(async function(){
+ const root=document.getElementById("reader-content");
+ try{
+  const response=await fetch("kharakternyky-1-text/character-book-1-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
+  const raw=(await response.text()).replace(/^\uFEFF/,"");root.replaceChildren();
+  for(const rawLine of raw.split(/\r?\n/)){
+   const line=rawLine.trim();if(!line)continue;
+   if(line==="---"||line==="* * *"){const hr=document.createElement("hr");hr.className="scene-break";root.appendChild(hr);continue;}
+   if(/^Day\s+\d+\b.*$/i.test(line)||/^[A-Z][A-Z '—–-]{5,}$/.test(line)){const h=document.createElement("h2");h.textContent=line;root.appendChild(h);continue;}
+   if(line.startsWith("- ")&&line.length<180){const h=document.createElement("h3");h.textContent=line.slice(2);root.appendChild(h);continue;}
+   const p=document.createElement("p");p.textContent=line;root.appendChild(p);
+  }
+ }catch(error){root.textContent="The available English text could not be loaded. Please refresh the page.";}
+})();
+</script></body></html>
