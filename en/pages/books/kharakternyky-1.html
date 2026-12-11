@@ -20,27 +20,48 @@
 .read-book-link{display:inline-block;margin-top:22px;padding:13px 28px;border:1px solid #c9a85d;border-radius:4px;color:#e8d29b;text-decoration:none;font-weight:700;letter-spacing:.08em}.read-book-link:hover{background:#c9a85d;color:#101214}
 </style></head><body><header class="inner-header nav-only-header"><nav class="nav"><a class="logo" href="../../index.html">KHARAKTERNYKY</a><div class="nav-links"><a href="../books.html">Books</a><a href="../universe.html">Universe</a><a href="../technology.html">Technology</a><a href="../characters.html">Characters</a><a href="../gallery.html">Gallery</a><a href="../author.html">Author</a><a href="../../../pages/books/kharakternyky-1.html" lang="uk">UK</a></div></nav></header><section class="book-hero"><img class="hero-image" src="../../../images/books/kharakternyky-1/head01.webp" alt="The Beginning — Book 1"><div class="hero-overlay"><p class="series">KHARAKTERNYKY</p><h1>The Beginning</h1><h2>Book 1</h2></div></section><main><section class="book-description"><div class="container"><h2>About the book</h2><p>The central story of the first book follows Dmytro, a former Ukrainian soldier who becomes involved in a classified military project. After an explosion nearby, he finds himself in another world and discovers the kharakternyky — people able to move between Plans and interact with space.</p><p>As Dmytro learns about this new world, masters the thought-link and begins his training, new kharakternyky emerge on Earth. War, political conflict, the Order and threats from beyond Earth gradually become intertwined.</p><a class="read-book-link" href="kharakternyky-1-read.html">READ</a><h2>Details</h2><ul><li><strong>Series:</strong> Kharakternyky</li><li><strong>Volume:</strong> 1</li><li><strong>Status:</strong> Complete</li><li><strong>Genre:</strong> Military science fiction</li></ul></div></section><section class="book-gallery" id="book-chapters"><div class="container"><h2>Illustrations</h2><p class="book-note">Illustrations are separate from the reading page.</p><div id="book-chapter-list" class="chapter-list"><p class="book-note">Loading illustrations…</p></div></div></section>
 <style>
-#book-chapters .chapter-list{display:grid;gap:54px}#book-chapters .chapter{display:block;padding-bottom:44px;border-bottom:1px solid #394149}
-#book-chapters .chapter h3{color:#e8edf1;font-size:clamp(22px,3vw,30px);margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #394149}
-#book-chapters .day-images{display:flex;flex-direction:column;gap:18px;margin:0 0 22px}
+#book-chapters .chapter-list{display:grid;gap:18px}
+#book-chapters .chapter-accordion{border:1px solid #394149;border-radius:6px;background:#101418;overflow:hidden}
+#book-chapters .chapter-accordion>summary{list-style:none;cursor:pointer;color:#e8edf1;font-size:clamp(20px,2.7vw,27px);font-weight:600;padding:20px 24px;position:relative}
+#book-chapters .chapter-accordion>summary::-webkit-details-marker{display:none}
+#book-chapters .chapter-accordion>summary::after{content:"+";position:absolute;right:24px;color:#c9a85d;font-size:26px}
+#book-chapters .chapter-accordion[open]>summary::after{content:"−"}
+#book-chapters .chapter-accordion[open]>summary{border-bottom:1px solid #394149}
+#book-chapters .chapter-period{color:#c9a85d;font-size:18px;letter-spacing:.08em;margin:28px 0 8px}
+#book-chapters .day-images{display:flex;flex-direction:column;gap:18px;padding:20px}
 #book-chapters .day-image{display:block;width:100%;height:auto;max-width:100%;border:1px solid #2a3239;border-radius:8px;background:#080a0c}
-</style>
-<script>
+#book-chapters .book-note{color:#929ba3;font-size:14px}
+</style><script>
 (async function(){
  const list=document.getElementById("book-chapter-list");if(!list)return;
  try{
   const response=await fetch("kharakternyky-1-text/character-book-1-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
-  const raw=(await response.text()).replace(/^\uFEFF/,""),days=[];
-  for(const line of raw.split(/\r?\n/)){const m=line.trim().match(/^Day\s+(\d+)\b.*$/i);if(m)days.push({day:Number(m[1]),title:line.trim()});}
-  list.replaceChildren();
-  for(const part of days){
-   const article=document.createElement("article");article.className="chapter";const h=document.createElement("h3");h.textContent=part.title;
-   const images=document.createElement("div");images.className="day-images";article.append(h,images);list.appendChild(article);
+  const raw=(await response.text()).replace(/^\\uFEFF/,""),sections=[];let current=null;
+  for(const line of raw.split(/\\r?\\n/)){
+   const t=line.trim(),day=t.match(/^Day\\s+(\\d+)\\b(.*)$/i),top=/^$/;
+   if(day){
+    if(current)sections.push(current);
+    const suffix=(day[2]||"").replace(/\\s*\\(\\s*[\\d\\s.,+]+\\s*\\)\\s*\\.?\\s*$/,"").trim();
+    current={title:"Day "+day[1]+suffix,day:Number(day[1]),epilogue:false};
+   }else if(top.test(t)){
+    if(current)sections.push(current);
+    current={title:t,day:t==="Єпілог"?0:-1,epilogue:t==="Єпілог"};
+   }
+  }
+  if(current)sections.push(current);list.replaceChildren();
+  for(const part of sections){
+   if(part.day===-1){const heading=document.createElement("h3");heading.className="chapter-period";heading.textContent=part.title;list.appendChild(heading);continue;}
+   const details=document.createElement("details");details.className="chapter-accordion";
+   const summary=document.createElement("summary");summary.textContent=part.epilogue?"Єпілог — Захоплення планети":part.title;
+   const images=document.createElement("div");images.className="day-images";details.append(summary,images);list.appendChild(details);
+   details.addEventListener("toggle",()=>{if(details.open)list.querySelectorAll("details.chapter-accordion[open]").forEach(other=>{if(other!==details)other.open=false;});});
    const dayCode=String(part.day).padStart(3,"0");let n=1,misses=0,loaded=0;
    const next=()=>{
     if(misses>=3){if(!loaded){const p=document.createElement("p");p.className="book-note";p.textContent="No illustrations found for this day.";images.appendChild(p);}return;}
-    const code=String(n++).padStart(3,"0"),img=document.createElement("img");img.className="day-image";img.alt="Kharakternyky — "+part.title+", illustration "+code;img.loading="lazy";img.decoding="async";
-    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{img.remove();misses++;next();};img.src="../../../images/books/kharakternyky-1/day-"+dayCode+"-"+code+".webp";images.appendChild(img);
+    const code=String(n++).padStart(3,"0"),img=document.createElement("img");img.className="day-image";
+    img.alt="Kharakternyky — "+summary.textContent+", illustration "+code;img.loading="lazy";img.decoding="async";
+    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{img.remove();misses++;next();};
+    img.src="../../../images/books/kharakternyky-1/"+"day-"+dayCode+"-"+code+".webp";images.appendChild(img);
    };next();
   }
  }catch(e){list.textContent="The illustrations could not be loaded.";}
