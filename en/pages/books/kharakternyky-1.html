@@ -38,7 +38,7 @@
   const response=await fetch("kharakternyky-1-text/character-book-1-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
   const raw=(await response.text()).replace(/^\uFEFF/,""),sections=[];let current=null;
   for(const line of raw.split(/\r?\n/)){
-   const t=line.trim(),day=t.match(/^Day\s+(\d+)\b(.*)$/i),top=/^$/;
+   const t=line.trim(),day=t.match(/^Day\s+(\d+)\b(.*)$/i);
    if(day){
     if(current)sections.push(current);
     const suffix=(day[2]||"").replace(/\s*\(\s*[\d\s.,+]+\s*\)\s*\.?\s*$/,"").trim();
