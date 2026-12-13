@@ -27,7 +27,7 @@ favicon_tags = (
 html_updated = 0
 for html_path in SITE.rglob("*.html"):
     html = html_path.read_text(encoding="utf-8")
-    html = re.sub(r'^[ \t]*<link rel="(?:icon|shortcut icon)"[^>]*>\\s*\n?', "", html, flags=re.IGNORECASE | re.MULTILINE)
+    html = re.sub(r'^[ \t]*<link rel="(?:icon|shortcut icon)"[^>]*>\s*\n?', "", html, flags=re.IGNORECASE | re.MULTILINE)
     if re.search(r"</head>", html, flags=re.IGNORECASE):
         html = re.sub(r"</head>", favicon_tags + "</head>", html, count=1, flags=re.IGNORECASE)
         html_path.write_text(html, encoding="utf-8")
