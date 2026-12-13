@@ -20,14 +20,14 @@ shutil.copytree(ROOT, SITE, ignore=ignore)
 import re
 
 favicon_tags = (
-    '<link rel="icon" type="image/svg+xml" href="/kharakternyky-site/favicon.svg?v=4">\\n'
-    '<link rel="icon" type="image/png" sizes="32x32" href="/kharakternyky-site/favicon-32x32.png?v=4">\\n'
-    '<link rel="shortcut icon" href="/kharakternyky-site/favicon.ico?v=4">\\n'
+    '<link rel="icon" type="image/svg+xml" href="/kharakternyky-site/favicon.svg?v=4">\n'
+    '<link rel="icon" type="image/png" sizes="32x32" href="/kharakternyky-site/favicon-32x32.png?v=4">\n'
+    '<link rel="shortcut icon" href="/kharakternyky-site/favicon.ico?v=4">\n'
 )
 html_updated = 0
 for html_path in SITE.rglob("*.html"):
     html = html_path.read_text(encoding="utf-8")
-    html = re.sub(r'^[ \\t]*<link rel="(?:icon|shortcut icon)"[^>]*>\\s*\\n?', "", html, flags=re.IGNORECASE | re.MULTILINE)
+    html = re.sub(r'^[ \t]*<link rel="(?:icon|shortcut icon)"[^>]*>\\s*\n?', "", html, flags=re.IGNORECASE | re.MULTILINE)
     if re.search(r"</head>", html, flags=re.IGNORECASE):
         html = re.sub(r"</head>", favicon_tags + "</head>", html, count=1, flags=re.IGNORECASE)
         html_path.write_text(html, encoding="utf-8")
