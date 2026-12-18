@@ -1,160 +1,41 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Місто-шлях — Характерники</title>
-  <meta name="description" content="Місто-шлях — багаторівневе лінійне місто Нульового плану: його архітектура, сім рівнів, транспортна система та канонічний вигляд.">
-  <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../../css/technology-page.css">
-  <style>
-    :root{--ms-bg:#0b0e12;--ms-panel:#131a21;--ms-line:#303c47;--ms-text:#e3e8ec;--ms-muted:#a8b3bc;--ms-gold:#dfb568}
-    body{background:var(--ms-bg);color:var(--ms-text)}
-    .ms-banner{width:100%;height:clamp(280px,42vw,590px);overflow:hidden;background:#0b0e12}
-    .ms-banner img{width:100%;height:100%;object-fit:cover;display:block}
-    .ms-page{max-width:1180px;margin:0 auto;padding:36px 24px 90px}
-    .ms-intro{padding:42px 0 34px;border-bottom:1px solid var(--ms-line)}
-    .ms-kicker{font-size:.76rem;letter-spacing:.15em;color:var(--ms-gold);text-transform:uppercase}
-    .ms-intro h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:1;margin:14px 0 20px;letter-spacing:-.04em}
-    .ms-lead{font-size:clamp(1.1rem,2.1vw,1.35rem);line-height:1.65;color:#c1cbd2;max-width:900px}
-    .ms-section{margin-top:58px}
-    .ms-section h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:8px 0 18px}
-    .ms-section p{font-size:1.06rem;line-height:1.8;color:var(--ms-text);max-width:930px}
-    .ms-hero-figure,.ms-scheme{margin:34px 0 0;border:1px solid var(--ms-line);border-radius:14px;overflow:hidden;background:#10161c}
-    .ms-hero-figure img,.ms-scheme img{display:block;width:100%;height:auto}
-    .ms-caption{padding:13px 17px;color:var(--ms-muted);font-size:.9rem;line-height:1.55}
-    .ms-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-    .ms-fact,.ms-level{background:var(--ms-panel);border:1px solid var(--ms-line);border-radius:12px;padding:20px}
-    .ms-fact strong{display:block;color:var(--ms-gold);font-size:1.6rem;margin-bottom:5px}
-    .ms-fact span{color:var(--ms-muted);line-height:1.5}
-    .ms-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
-    .ms-level{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
-    .ms-level-num{font-size:1.8rem;color:var(--ms-gold);font-weight:700}
-    .ms-level h3{margin:0 0 6px;font-size:1.12rem}
-    .ms-level p{margin:0;font-size:.95rem;color:var(--ms-muted);line-height:1.6}
-    .ms-note{border-left:3px solid var(--ms-gold);padding:8px 0 8px 18px;margin:24px 0;color:#c3ccd3;line-height:1.7;max-width:930px}
-    .ms-prompt{margin-top:26px;border:1px solid var(--ms-line);border-radius:12px;background:var(--ms-panel);overflow:hidden}
-    .ms-prompt summary{cursor:pointer;padding:19px 22px;font-weight:700;color:var(--ms-gold)}
-    .ms-prompt-body{padding:0 22px 22px}
-    .ms-prompt-body p{font-size:.98rem;color:var(--ms-muted)}
-    .ms-prompt-text{white-space:pre-wrap;background:#090d11;border:1px solid var(--ms-line);border-radius:8px;padding:18px;color:#dce4e9;font-size:.92rem;line-height:1.7}
-    .ms-copy{display:inline-block;margin-top:12px;padding:10px 15px;border:1px solid var(--ms-gold);border-radius:7px;color:var(--ms-gold);background:transparent;cursor:pointer}
-    .ms-source{margin-top:60px;padding-top:24px;border-top:1px solid var(--ms-line);font-size:.9rem;color:var(--ms-muted)}
-    .ms-source a{color:var(--ms-gold)}
-    @media(max-width:760px){.ms-page{padding:26px 17px 70px}.ms-facts,.ms-levels{grid-template-columns:1fr}.ms-banner{height:290px}.ms-intro{padding-top:30px}}
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Місто-шлях — Характерники</title>
+<meta name="description" content="Канонічний опис міста-шляху: надземна багаторівнева міська споруда, її архітектура, опори, транспорт і життєзабезпечення.">
+<link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../css/technology-page.css">
+<style>
+:root{--ms-bg:#0b0f14;--ms-panel:#131b24;--ms-line:#34414d;--ms-text:#e8edf1;--ms-muted:#aab7c1;--ms-gold:#e5bd70}
+body{background:var(--ms-bg);color:var(--ms-text)}.ms-wrap{max-width:1220px;margin:auto;padding:30px 24px 80px}
+.ms-hero{position:relative;max-height:590px;overflow:hidden;background:#101820}.ms-hero img{width:100%;height:100%;max-height:590px;object-fit:cover;display:block}
+.ms-intro{padding:40px 0 30px;border-bottom:1px solid var(--ms-line)}.ms-kicker{color:var(--ms-gold);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+.ms-intro h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1;margin:12px 0 18px}.ms-lead{font-size:1.24rem;line-height:1.7;color:#c5d0d8;max-width:950px}
+.ms-section{margin-top:54px}.ms-section h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:8px 0 16px}.ms-section p{max-width:970px;line-height:1.8;font-size:1.03rem}
+.ms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.ms-figure{margin:0;border:1px solid var(--ms-line);border-radius:13px;overflow:hidden;background:#111820}.ms-figure img{display:block;width:100%;height:auto}.ms-figure figcaption{padding:12px 15px;color:var(--ms-muted);font-size:.9rem;line-height:1.55}
+.ms-full{margin-top:22px}.ms-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.ms-fact,.ms-level{background:var(--ms-panel);border:1px solid var(--ms-line);border-radius:11px;padding:18px}.ms-fact strong{display:block;color:var(--ms-gold);font-size:1.5rem}.ms-fact span{color:var(--ms-muted);font-size:.9rem}
+.ms-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}.ms-level{display:flex;gap:14px}.ms-num{font-size:1.8rem;font-weight:700;color:var(--ms-gold);min-width:34px}.ms-level h3{margin:0 0 5px}.ms-level p{margin:0;color:var(--ms-muted);font-size:.93rem;line-height:1.6}
+.ms-note{border-left:3px solid var(--ms-gold);padding:10px 0 10px 17px;color:#c8d1d8;line-height:1.7;max-width:970px;margin:22px 0}
+.ms-prompt{margin-top:24px;border:1px solid var(--ms-line);border-radius:12px;background:var(--ms-panel)}.ms-prompt summary{padding:17px 20px;cursor:pointer;color:var(--ms-gold);font-weight:700}.ms-prompt-body{padding:0 20px 20px}.ms-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d12;padding:18px;border-radius:8px;color:#dce5eb;line-height:1.65}
+.ms-source{margin-top:50px;border-top:1px solid var(--ms-line);padding-top:22px;color:var(--ms-muted);font-size:.9rem}.ms-source a{color:var(--ms-gold)}
+@media(max-width:760px){.ms-wrap{padding:24px 16px 60px}.ms-grid,.ms-levels,.ms-facts{grid-template-columns:1fr}.ms-hero img{min-height:250px;object-fit:cover}}
+</style></head>
 <body>
-<header class="inner-header nav-only-header">
-  <nav class="nav">
-    <a class="logo" href="../../index.html">ХАРАКТЕРНИКИ</a>
-    <div class="nav-links">
-      <a href="../books.html">Книги</a><a href="../universe.html">Всесвіт</a>
-      <a class="active" href="../technology.html">Технології</a><a href="../characters.html">Персонажі</a>
-      <a href="../gallery.html">Галерея</a><a href="../author.html">Автор</a>
-      <a href="../../en/pages/technology/misto-shlyah.html" lang="en" aria-label="English version">EN</a>
-    </div>
-  </nav>
-</header>
+<header class="inner-header nav-only-header"><nav class="nav"><a class="logo" href="../../index.html">ХАРАКТЕРНИКИ</a><div class="nav-links"><a href="../books.html">Книги</a><a href="../universe.html">Всесвіт</a><a class="active" href="../technology.html">Технології</a><a href="../characters.html">Персонажі</a><a href="../gallery.html">Галерея</a><a href="../author.html">Автор</a><a href="../../en/pages/technology/misto-shlyah.html" lang="en">EN</a></div></nav></header>
+<section class="ms-hero"><img src="../../images/technology/misto-shlyah/misto-shlyah-hero.webp" alt="Місто-шлях — довгий металевий циліндричний корпус на високих масивних опорах над річковою долиною" fetchpriority="high"></section>
+<main class="ms-wrap">
+<header class="ms-intro"><p class="ms-kicker">ТЕХНОЛОГІЇ · ЦИВІЛЬНА ІНФРАСТРУКТУРА · НУЛЬОВИЙ ПЛАН</p><h1>Місто-шлях</h1><p class="ms-lead">Не міст і не транспортний тунель, а ціле місто, підняте над поверхнею. Його довгий циліндричний корпус спирається на велетенські опори, а всередині поєднує житлові квартали, громадські простори, виробництво, системи життєзабезпечення та власні транспортні лінії.</p></header>
+<section class="ms-section"><p class="ms-kicker">01 · МІСЬКА МЕГАСИСТЕМА</p><h2>Місто, що проходить над землею</h2><p>Місто-шлях перетинає великі території, не розростаючись на поверхні. Його корпус тягнеться над ландшафтом на значній висоті, а повторювані опори передають навантаження на фундаменти. Здалеку споруда сприймається як безперервна металева лінія; зблизька видно секції корпусу, стикові кільця, сервісні вузли, локальні віконні смуги та масивні опорні конструкції.</p><p>Транспорт є лише однією з функцій. Основний об'єм — це повноцінне багаторівневе середовище, у якому люди живуть, працюють, навчаються, лікуються, відпочивають і переміщуються між районами.</p><div class="ms-facts"><div class="ms-fact"><strong>≈120 м</strong><span>зовнішній діаметр корпусу</span></div><div class="ms-fact"><strong>7 рівнів</strong><span>функціональна структура всередині</span></div><div class="ms-fact"><strong>≈100–120 м</strong><span>висота від землі до корпусу</span></div></div><div class="ms-note">Найважливіший закон зображення: корпус не повинен ставати непропорційно товстим, а опори — низькими або тонкими. Вихідне авторське зображення є головним еталоном співвідношення корпусу й колон.</div></section>
+<section class="ms-section"><p class="ms-kicker">02 · КАНОНІЧНІ РАКУРСИ</p><h2>Одна споруда з різних боків</h2><p>Для впізнаваності важливо зберігати геометрію в кожному ракурсі. Діагональна перспектива A й перспектива з протилежного боку — це дві окремі постановки камери. Для другого ракурсу камера фізично переноситься на інший бік споруди; просте дзеркальне відображення першої картинки не підходить.</p><div class="ms-grid"><figure class="ms-figure"><img src="../../images/technology/misto-shlyah/misto-shlyah-perspective-a.webp" alt="Перспектива A — корпус міста-шляху йде від правого верхнього краю до лівого нижнього"><figcaption>Перспектива A — базовий напрямок, від правого верхнього краю кадру до лівого нижнього.</figcaption></figure><figure class="ms-figure"><img src="../../images/technology/misto-shlyah/misto-shlyah-canonical-reference-v2.2.webp" alt="Повний затверджений графічний посібник міста-шляху"><figcaption>Повний графічний посібник v2.2. Він містить проєкції, перерізи та конструктивні вузли. У ньому друга перспектива позначена як дзеркальна; для майбутніх окремих ілюстрацій її слід створювати з нової позиції камери, як визначено текстовим стандартом.</figcaption></figure></div></section>
+<section class="ms-section"><p class="ms-kicker">03 · ВНУТРІШНЯ ОРГАНІЗАЦІЯ</p><h2>Сім рівнів — одне місто</h2><p>У поперечному перерізі видно вертикально організовану систему. Рівні розділені за функціями, а транспортні потоки інтегровані всередину корпусу, а не підвішені зовні.</p><div class="ms-grid"><figure class="ms-figure"><img src="../../images/technology/misto-shlyah/misto-shlyah-cross-section-seven-levels.webp" alt="Поперечний переріз міста-шляху із сімома функціональними рівнями"><figcaption>Поперечний переріз: сім функціональних рівнів у межах циліндричного корпусу.</figcaption></figure><div class="ms-levels" style="grid-template-columns:1fr;margin-top:0"><article class="ms-level"><span class="ms-num">7</span><div><h3>Рекреаційний</h3><p>Парки, сади, спорт і відпочинок.</p></div></article><article class="ms-level"><span class="ms-num">6</span><div><h3>Житловий</h3><p>Житлові квартали, побутові сервіси та спільноти.</p></div></article><article class="ms-level"><span class="ms-num">5</span><div><h3>Громадський</h3><p>Освіта, медицина, культура й комунікації.</p></div></article><article class="ms-level"><span class="ms-num">4</span><div><h3>Адміністративний</h3><p>Управління, безпека та координація.</p></div></article><article class="ms-level"><span class="ms-num">3</span><div><h3>Транспортний</h3><p>Пасажирські магістралі, станції та швидкісні лінії.</p></div></article><article class="ms-level"><span class="ms-num">2</span><div><h3>Промислово-логістичний</h3><p>Виробництво, склади й вантажні потоки.</p></div></article><article class="ms-level"><span class="ms-num">1</span><div><h3>Технічний</h3><p>Енергетика, вода, вентиляція, утилізація та обслуговування.</p></div></article></div></div></section>
+<section class="ms-section"><p class="ms-kicker">04 · НЕСУЧА СИСТЕМА</p><h2>Опори, що тримають горизонт</h2><p>Опора — це велика інженерна споруда, а не тонка ніжка естакади. Вона має широку основу, потужний стовбур і розширений верхній вузол з'єднання з корпусом. Усередині передбачені сервісні комунікації, а силовий каркас і вузол охоплення передають навантаження від міста на фундамент.</p><div class="ms-grid"><figure class="ms-figure"><img src="../../images/technology/misto-shlyah/misto-shlyah-support-column.webp" alt="Детальна схема масивної опорної колони міста-шляху"><figcaption>Опорна колона: широка основа, високий стовбур, силовий каркас і верхній вузол з'єднання.</figcaption></figure><figure class="ms-figure"><img src="../../images/technology/misto-shlyah/misto-shlyah-technical-parameters.webp" alt="Канонічні розміри та пропорції міста-шляху"><figcaption>Ключові параметри й пропорції з графічного канону; значення є орієнтовними там, де це прямо зазначено в референсі.</figcaption></figure></div></section>
+<section class="ms-section"><p class="ms-kicker">05 · КОРПУС І МОДУЛІ</p><h2>Секції, стики та захисні шари</h2><p>Корпус зібраний із повторюваних секцій. Стикові вузли забезпечують механічне з'єднання та безперервність інженерних систем. Зовнішня оболонка переважно металева й непрозора; вікна розташовані локальними горизонтальними групами. Внутрішні рівні не повинні просвічувати крізь звичайну зовнішню стінку — їх показують у розрізах або зсередини.</p><figure class="ms-figure ms-full"><img src="../../images/technology/misto-shlyah/misto-shlyah-structure-and-modules.webp" alt="Схеми поздовжнього розрізу корпусу, стикового вузла, шарів конструкції та модульності"><figcaption>Поздовжній розріз, секційний стик, шари корпусу й принцип повторення модулів уздовж маршруту.</figcaption></figure><figure class="ms-figure ms-full"><img src="../../images/technology/misto-shlyah/misto-shlyah-orthographic-views.webp" alt="Ортогональні проєкції міста-шляху зліва, справа, згори та знизу"><figcaption>Ортогональні проєкції потрібні для перевірки геометрії незалежно від перспективи.</figcaption></figure></section>
+<section class="ms-section"><p class="ms-kicker">06 · ЛАНДШАФТ І СТАН</p><h2>Незмінна споруда, різні світи під нею</h2><p>Місто-шлях може проходити над лісом, річкою, горами, рівниною, містом або зруйнованою територією. Ландшафт, пора року, освітлення й технічний стан змінюються; основна геометрія корпусу та опор — ні. Пошкодження мають бути локальними й відповідати конкретній ділянці, а не автоматично перетворювати всю споруду на руїну.</p><figure class="ms-figure ms-full"><img src="../../images/technology/misto-shlyah/misto-shlyah-condition-variants.webp" alt="Варіанти міста-шляху вдень, уночі, взимку та на пошкодженій ділянці"><figcaption>Варіанти освітлення, сезону та технічного стану. У кожному випадку зберігаються базові пропорції.</figcaption></figure><figure class="ms-figure ms-full"><img src="../../images/technology/misto-shlyah/misto-shlyah-scale-comparison.webp" alt="Порівняння масштабу міста-шляху з іншими спорудами"><figcaption>Порівняння масштабу допомагає передати висоту та масивність споруди.</figcaption></figure></section>
+<section class="ms-section"><p class="ms-kicker">07 · ДЛЯ ІЛЮСТРАТОРІВ</p><h2>Короткий запит — незмінний канон</h2><p>Достатньо назвати ракурс або сцену: «вид знизу», «з протилежного боку», «над річкою», «пошкоджена ділянка взимку». Перед генерацією потрібно звірити зображення з графічним посібником і текстовим стандартом, а змінювати лише камеру, ландшафт, погоду, освітлення та стан споруди.</p><details class="ms-prompt"><summary>Показати базовий промпт для генерації</summary><div class="ms-prompt-body"><pre>Відтвори канонічне Місто-шлях зі всесвіту «Характерники». Це довгий горизонтальний циліндричний корпус близького до круглого перерізу, піднятий високо над землею на повторюваних масивних опорах. Зберігай співвідношення першого авторського еталона: корпус помірного діаметра, опори дуже високі, широкі й важкі, з розширеними основами та великими верхніми силовими вузлами. Не збільшуй корпус і не зменшуй опори. Зовнішня оболонка переважно непрозора металева, з панелями, стиковими кільцями, ребрами жорсткості та локальними горизонтальними групами вікон. Усередині — сім функціональних рівнів; пасажирські й вантажні транспортні лінії проходять усередині корпусу та розділені за функціями. Звичайний зовнішній ракурс не показує внутрішні рівні крізь стінку.
 
-<section class="ms-banner" aria-label="Місто-шлях над поверхнею планети">
-  <img src="../../images/technology/misto-shlyah/misto-shlyah-hero.webp"
-       alt="Довгий циліндричний корпус міста-шляху, піднятий на масивних опорах над ландшафтом" fetchpriority="high">
-</section>
+Ракурс: [вказати напрямок і позицію камери]. Для протилежного діагонального напрямку фізично перенеси камеру на інший бік споруди; не дзеркаль готове зображення.
 
-<main class="ms-page">
-  <header class="ms-intro">
-    <p class="ms-kicker">ТЕХНОЛОГІЇ · ЦИВІЛЬНА ІНФРАСТРУКТУРА · НУЛЬОВИЙ ПЛАН</p>
-    <h1>Місто-шлях</h1>
-    <p class="ms-lead">Місто, яке не займає землю — воно проходить над нею. На висоті, серед опор завбільшки з будівлі, тягнеться металевий циліндричний корпус. Усередині нього — не тунель і не транспортна труба, а цілий багаторівневий світ: житло, виробництво, громадські простори, системи життєзабезпечення та власна транспортна мережа.</p>
-  </header>
-
-  <figure class="ms-hero-figure">
-    <img src="../../images/technology/misto-shlyah/misto-shlyah-reference-v2.2.webp"
-         alt="Канонічна багаторакурсна схема міста-шляху: дві протилежні перспективи, ортогональні проєкції, переріз і конструкція опори" loading="lazy">
-    <figcaption class="ms-caption">Канонічний графічний посібник. Він фіксує склад споруди та набір ракурсів. Для двох перспективних напрямків камера щоразу переноситься на протилежний бік споруди: це не дзеркальне відображення готового кадру.</figcaption>
-  </figure>
-
-  <section class="ms-section">
-    <p class="ms-kicker">01 · ІДЕЯ</p>
-    <h2>Місто, витягнуте в лінію</h2>
-    <p>Місто-шлях — це протяжна міська система, що перетинає великі території, не повторюючи звичну логіку наземного міста. Його корпус піднятий над поверхнею на масивних опорах, а сама споруда продовжується далеко за межі одного кадру. Здалеку вона здається суцільною металевою лінією над горизонтом; зблизька відкривається ритм секцій, стикових кілець, сервісних вузлів і віконних смуг.</p>
-    <p>Це не міст і не естакада. Транспорт — лише одна з функцій. Основний об'єм займає місто, здатне підтримувати повсякденне життя людей і роботу складної інфраструктури.</p>
-    <div class="ms-facts">
-      <article class="ms-fact"><strong>≈120 м</strong><span>орієнтовний зовнішній діаметр корпусу</span></article>
-      <article class="ms-fact"><strong>7 рівнів</strong><span>функціональних ярусів усередині споруди</span></article>
-      <article class="ms-fact"><strong>200–500 м</strong><span>орієнтовна довжина повторюваної секції корпусу</span></article>
-    </div>
-    <div class="ms-note">Головний візуальний закон: довгий циліндричний корпус помірного діаметра спирається на дуже високі, широкі й масивні колони. Пропорції першого авторського зображення мають перевагу над будь-якою цифрою чи художнім рішенням.</div>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">02 · ВНУТРІШНІЙ СВІТ</p>
-    <h2>Сім рівнів — одне місто</h2>
-    <p>У поперечному перерізі корпус відкриває вертикально організовану систему. Кожен рівень має власну роль, а разом вони утворюють замкнений міський організм. Розріз показує внутрішню структуру; зовні ж корпус залишається переважно закритою металевою оболонкою з локальними вікнами.</p>
-    <div class="ms-levels">
-      <article class="ms-level"><div class="ms-level-num">7</div><div><h3>Рекреаційний</h3><p>Парки, сади, спорт і відпочинок. Простір для відновлення сил і повсякденного життя.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">6</div><div><h3>Житловий</h3><p>Житлові квартали, побутова інфраструктура та сервіси для постійних мешканців.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">5</div><div><h3>Громадський</h3><p>Освіта, медицина, культура, торгівля, громадські установи та місця зустрічей.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">4</div><div><h3>Адміністративний</h3><p>Управління, координація, безпека, зв'язок і диспетчерські функції.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">3</div><div><h3>Пасажирський транспорт</h3><p>Центральна транспортна артерія зі швидкими й регіональними маршрутами, станціями та пересадками.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">2</div><div><h3>Промислово-логістичний</h3><p>Виробництво, склади, постачання та окремі вантажні транспортні лінії.</p></div></article>
-      <article class="ms-level"><div class="ms-level-num">1</div><div><h3>Технічний</h3><p>Енергетика, вода, вентиляція, клімат-контроль, утилізація та інженерні мережі.</p></div></article>
-    </div>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">03 · РУХ</p>
-    <h2>Дві транспортні системи, жодного хаосу</h2>
-    <p>Місто-шлях рухається не як поїзд і не має зовнішніх рейок, прикріплених до днища. Транспортні лінії вбудовані всередину корпусу. Пасажирські маршрути проходять на третьому рівні, а вантажна логістика — у промислово-логістичній зоні другого. Потоки розділені, щоб щоденне пересування мешканців не перетиналося без потреби з промисловими перевезеннями.</p>
-    <p>Станції та пересадкові вузли з'являються у відповідних міських секціях. Не кожна опора є станцією: її головне призначення — тримати корпус і передавати навантаження на фундамент.</p>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">04 · НЕСУЧА СИСТЕМА</p>
-    <h2>Опори, що тримають горизонт</h2>
-    <p>Колони міста-шляху — не тонкі ніжки мосту. Кожна з них має широку основу, потужний стовбур, який звужується догори, і розширений силовий вузол, що підтримує корпус. У вузлі зосереджені кріплення, ребра жорсткості, посилені кільця та сервісні майданчики. Усередині опори можуть проходити технічні шахти й вертикальні комунікації.</p>
-    <p>Орієнтовна ширина основи — 22–30 метрів. Типовий корпус зберігає близький до круглого поперечний переріз і повторюваний діаметр уздовж маршруту. Секційні стики підкреслюють інженерну логіку, але не розривають споруду на окремі будівлі.</p>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">05 · ЗОВНІШНІЙ ВИГЛЯД</p>
-    <h2>Метал зовні, життя всередині</h2>
-    <p>Зовнішня оболонка переважно непрозора: сріблясті, світло-сірі та графітові панелі, стики, ребра жорсткості, технічні люки й сервісні ділянки. Вікна зібрані в локальні горизонтальні смуги або окремі видовжені групи. Крізь них може проступати тепле світло житлових і громадських просторів, але весь внутрішній устрій не просвічує назовні.</p>
-    <p>Усередині архітектура змінюється відповідно до функції: житлові та громадські простори можуть бути теплими й зеленими, транспортні та технічні — стриманими, металевими й добре організованими. Бурштинові сигнальні вогні допустимі на вузлах; неонове оздоблення не є визначальною рисою.</p>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">06 · НАД БУДЬ-ЯКОЮ ЗЕМЛЕЮ</p>
-    <h2>Одна споруда — безліч ландшафтів</h2>
-    <p>Маршрут може проходити над лісами, річками, горами, рівнинами, містами, промисловими районами, сільськогосподарськими угіддями або територіями, зруйнованими війною. Під спорудою змінюється земля, а не саме місто-шлях. Опори продовжують регулярний ритм, корпус зберігає діаметр і форму, а ландшафт залишається видимим між колонами.</p>
-    <p>Так само змінюється стан споруди: справна, у звичайній експлуатації, пошкоджена або занедбана. Пошкодження мають бути локальними й причинно обґрунтованими. Якщо зруйновано одну ділянку, це не робить автоматично зруйнованим увесь маршрут.</p>
-  </section>
-
-  <section class="ms-section">
-    <p class="ms-kicker">07 · ДЛЯ ІЛЮСТРАТОРІВ</p>
-    <h2>Як відтворити місто-шлях</h2>
-    <p>Змінювати можна положення камери, напрямок перспективи, висоту спостереження, ділянку ландшафту, погоду, час доби й технічний стан. Незмінними залишаються циліндричний корпус, його пропорції, сім внутрішніх рівнів, транспорт усередині та масивні повторювані опори.</p>
-    <p>Особливо важливі два протилежні діагональні ракурси. Для першого камера дивиться вздовж споруди в напрямку від правого верхнього краю кадру до лівого нижнього. Для другого камера переноситься на протилежний бік, і перспектива йде від лівого верхнього до правого нижнього. Це дві окремі постановки камери, а не віддзеркалення першої картинки.</p>
-    <details class="ms-prompt">
-      <summary>Показати промпт для створення ілюстрації</summary>
-      <div class="ms-prompt-body">
-        <p>Скопіюйте текст і замініть опис сцени в кінці. Для максимальної відповідності додайте канонічну схему як image reference.</p>
-        <div class="ms-prompt-text" id="ms-prompt">Відтвори канонічне Місто-шлях зі всесвіту «Характерники». Це одна й та сама споруда в усіх зображеннях: довгий горизонтальний циліндричний корпус близького до круглого перерізу, піднятий високо над землею на повторюваних масивних опорних колонах. Зберігай пропорції першого авторського еталона: корпус помірного діаметра, опори дуже високі, широкі й важкі, з розширеними основами та великими верхніми силовими вузлами, що охоплюють корпус знизу. Не збільшуй корпус і не зменшуй опори. Зовнішня оболонка переважно непрозора металева, зі впорядкованими панелями, стиковими кільцями, ребрами жорсткості та локальними горизонтальними групами вікон. Усередині — сім функціональних рівнів; пасажирські й вантажні транспортні лінії проходять усередині корпусу та розділені за функціями. Звичайний зовнішній ракурс не показує внутрішні рівні крізь стінку.
-
-Перспектива: [вкажи напрямок кадру та позицію камери: справа зверху → ліворуч униз / зліва зверху → праворуч униз / вигляд згори / знизу / з торця / зсередини]. Якщо потрібен протилежний діагональний напрямок, фізично перенеси камеру на інший бік споруди; не дзеркаль готове зображення. Зберігай той самий тип опор і той самий діаметр корпусу по всій довжині. Не перетворюй споруду на міст, естакаду, порожню трубу, скляний тунель або низку окремих капсул.
-
-Сцена: [опиши місцевість під містом-шляхом, стан споруди, сезон, погоду, час доби та потрібну дію]. Кінематографічний, але правдоподібний масштаб; архітектура відповідає графічному канону.</div>
-        <button class="ms-copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('ms-prompt').innerText).then(()=>this.textContent='Скопійовано').catch(()=>this.textContent='Виділіть текст і скопіюйте')">Копіювати промпт</button>
-      </div>
-    </details>
-  </section>
-
-  <div class="ms-source">
-    <p><strong>Джерело канону:</strong> <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/02-World/locations/misto-shliakh.md">паспорт міста-шляху</a> · <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/03-Illustrations/prompts/misto-shliakh.md">візуальний стандарт</a> · <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/03-Illustrations/reference/misto-shliakh/manifest.yml">маніфест графічних референсів</a>.</p>
-    <p>Довідкова сторінка відтворює затверджений канон. Орієнтовні розміри не замінюють головний авторський еталон пропорцій.</p>
-  </div>
-</main>
-<footer class="footer"><p>© 2026 Володимир Кухаренко · Технології всесвіту «Характерники»</p></footer>
-</body>
-</html>
+Сцена: [місцевість, сезон, погода, час доби, технічний стан]. Зберігай канонічну геометрію та масштаб.</pre></div></details></section>
+<div class="ms-source"><p><strong>Джерела:</strong> <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/02-World/locations/misto-shliakh.md">паспорт міста-шляху</a> · <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/03-Illustrations/prompts/misto-shliakh.md">візуальний стандарт</a> · <a href="https://github.com/vkukharenko/Kharakternyky-Universe/blob/main/03-Illustrations/reference/misto-shliakh/manifest.yml">маніфест графічних референсів</a>.</p></div>
+</main><footer class="footer"><p>© 2026 Володимир Кухаренко · Технології всесвіту «Характерники»</p></footer>
+</body></html>
