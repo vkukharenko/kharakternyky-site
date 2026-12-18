@@ -311,3 +311,19 @@
         border-radius: 6px;
     }
 }
+
+
+/* Day = full section; excerpt ID = individual illustration/source fragment. */
+.day-image-item {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.excerpt-id {
+    margin: 0;
+    color: #c9a85d;
+    font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .04em;
+}
