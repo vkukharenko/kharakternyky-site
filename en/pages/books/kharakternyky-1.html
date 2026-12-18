@@ -41,7 +41,7 @@
    const t=line.trim(),day=t.match(/^День\s+(\d+)\b/i);
    if(day){
     const number=Number(day[1]);
-    if(!seen.has(number)){seen.add(number);sections.push({title:"Day "+number,day:number,epilogue:false});}
+    if(!seen.has(number)){seen.add(number);sections.push({title:"Day "+number+".",day:number,epilogue:false});}
    }
   }
   list.replaceChildren();
@@ -54,10 +54,10 @@
    const dayCode=String(part.day).padStart(3,"0");let n=1,misses=0,loaded=0;
    const next=()=>{
     if(misses>=3){if(!loaded){const p=document.createElement("p");p.className="book-note";p.textContent="No illustrations found for this day.";images.appendChild(p);}return;}
-    const code=String(n++).padStart(3,"0"),img=document.createElement("img");img.className="day-image";
+    const code=String(n++).padStart(3,"0"),figure=document.createElement("figure"),caption=document.createElement("figcaption"),img=document.createElement("img");figure.className="day-image-item";caption.className="excerpt-id";caption.textContent="day-"+dayCode+"-"+code;img.className="day-image";
     img.alt="Kharakternyky — "+summary.textContent+", illustration "+code;img.loading="lazy";img.decoding="async";
-    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{img.remove();misses++;next();};
-    img.src="../../../images/books/kharakternyky-1/"+"day-"+dayCode+"-"+code+".webp";images.appendChild(img);
+    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{figure.remove();misses++;next();};
+    img.src="../../../images/books/kharakternyky-1/"+"day-"+dayCode+"-"+code+".webp";figure.append(caption,img);images.appendChild(figure);
    };next();
   }
  }catch(e){list.textContent="The illustrations could not be loaded.";}
