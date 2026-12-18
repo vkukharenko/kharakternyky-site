@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         details.className = "book-day";
 
         const summary = document.createElement("summary");
-        summary.textContent = customDayLabel || (isEnglish ? `Day ${dayNumber}` : `День ${dayNumber}`);
+        summary.textContent = customDayLabel || (isEnglish ? `Day ${day}.` : `День ${day}.`);
 
         const imagesContainer = document.createElement("div");
         imagesContainer.className = "day-images";
@@ -52,6 +52,11 @@ function loadDayImages(dayNumber, container, bookPath, isEnglish) {
         }
 
         const number = String(imageNumber).padStart(3, "0");
+        const figure = document.createElement("figure");
+        figure.className = "day-image-item";
+        const caption = document.createElement("figcaption");
+        caption.className = "excerpt-id";
+        caption.textContent = `day-${dayNumber}-${number}`;
         const image = document.createElement("img");
         image.className = "day-image";
         image.alt = isEnglish
@@ -67,14 +72,15 @@ function loadDayImages(dayNumber, container, bookPath, isEnglish) {
         };
 
         image.onerror = function () {
-            image.remove();
+            figure.remove();
             consecutiveMisses++;
             loadNextImage();
         };
 
         image.src = `${bookPath}day-${dayNumber}-${number}.webp`;
         imageNumber++;
-        container.appendChild(image);
+        figure.append(caption, image);
+        container.appendChild(figure);
     }
 
     loadNextImage();
