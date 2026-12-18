@@ -137,7 +137,7 @@
    const t=line.trim(),day=t.match(/^День\s+(\d+)\b(.*)$/i),top=/^Єпілог$/i;
    if(day){
     if(current)sections.push(current);
-    current={title:"День "+day[1],day:Number(day[1]),epilogue:false};
+    current={title:"День "+day[1]+".",day:Number(day[1]),epilogue:false};
    }else if(top.test(t)){
     if(current)sections.push(current);
     current={title:t,day:0,epilogue:true};
@@ -153,10 +153,10 @@
    const dayCode=String(part.day).padStart(3,"0");let n=1,misses=0,loaded=0;
    const next=()=>{
     if(misses>=3){if(!loaded){const p=document.createElement("p");p.className="book-note";p.textContent="Для цього розділу ілюстрацій не знайдено.";images.appendChild(p);}return;}
-    const code=String(n++).padStart(3,"0"),img=document.createElement("img");img.className="day-image";
+    const code=String(n++).padStart(3,"0"),figure=document.createElement("figure"),caption=document.createElement("figcaption"),img=document.createElement("img");figure.className="day-image-item";caption.className="excerpt-id";caption.textContent="day-"+dayCode+"-"+code;img.className="day-image";
     img.alt="Характерники — "+summary.textContent+", ілюстрація "+code;img.loading="lazy";img.decoding="async";
-    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{img.remove();misses++;next();};
-    img.src="../../images/books/kharakternyky-1/"+"day-"+dayCode+"-"+code+".webp";images.appendChild(img);
+    img.onload=()=>{loaded++;misses=0;next();};img.onerror=()=>{figure.remove();misses++;next();};
+    img.src="../../images/books/kharakternyky-1/"+"day-"+dayCode+"-"+code+".webp";figure.append(caption,img);images.appendChild(figure);
    };next();
   }
  }catch(e){list.textContent="Не вдалося завантажити ілюстрації книги.";}
