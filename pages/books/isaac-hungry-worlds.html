@@ -22,7 +22,10 @@
 .book-meta div{background:#121920;border:1px solid #303a44;padding:15px 17px}
 .book-meta strong{display:block;color:#d9b96e;font-size:12px;letter-spacing:.08em;margin-bottom:7px}
 .book-meta span{color:#e1e6eb;line-height:1.5}
-.chapter-list{display:grid;gap:46px}
+.illustration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.illustration-grid figure{margin:0;background:#080a0c;border:1px solid #2a3239;border-radius:8px;overflow:hidden}
+.illustration-grid img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:700px){.illustration-grid{grid-template-columns:1fr}}
 .chapter{display:block;padding-bottom:42px;border-bottom:1px solid #394149;scroll-margin-top:30px}
 .chapter h3{color:#e8edf1;font-size:clamp(22px,3vw,30px);margin:0 0 18px;border-bottom:1px solid #394149;padding-bottom:14px}
 .chapter img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;background:#080a0c;border:1px solid #2a3239;border-radius:8px}
@@ -58,35 +61,20 @@
 <div><strong>ЖАНР</strong><span>Наукова фантастика, пригоди</span></div>
 <div><strong>СТАТУС</strong><span>У роботі · опрацьовано 8 глав</span></div>
 </div>
-<div class="book-note">На цій сторінці зібрано ілюстрації та короткі описи перших семи глав. Книга ще розробляється, тому сторінка не позначає її як завершену.</div>
+
 </div></section>
 <section class="book-gallery"><div class="container">
-<h2>Глави книги</h2>
-<div class="chapter-list">
-<article class="chapter" id="chapter-1"><h3>Глава 1. Ціна продовольства</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene01.webp" alt="Айзек прибуває до світу, де продовольство охороняють озброєні люди" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 01</p><p>Айзек прибуває до спільноти Майора по продовольство для Нульового плану. На світі, що зовні нагадує середньовіччя, він бачить, як сучасні військові силою контролюють місцевих мешканців. Передача їжі перетворюється на складну розмову про владу, страх і відповідальність.</p></div></article>
-<article class="chapter" id="chapter-2"><h3>Глава 2. Завдання</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene02.webp" alt="Айзек доповідає гетьману Нері про зустріч із Майором" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 02</p><p>Після повернення Айзек доповідає гетьману Нері про ситуацію у спільноті Майора. Залежність від чужих поставок загрожує майбутньому Нульового плану. Нері доручає продовжити пошуки й передає Айзекові новий автономний шатл для дослідження віддалених світів.</p></div></article>
-<article class="chapter" id="chapter-3"><h3>Глава 3. Перший політ</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene03-first-flight.webp" alt="Айзек і технік Роман зі спини оглядають шатл АО-1 у льотному ангарі" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 03</p><p>Наступного дня Айзек прибуває на льотний майданчик і знайомиться з розвідувальним шатлом АО-1. Разом із техніком Романом він проходить передпольотну підготовку та випробовує повний цикл: зліт, вихід на орбіту, маневрування й повернення. Після польоту Айзек пропонує використати сусідній план як проміжну ланку для портальних переходів між поверхнею та орбітою, щоб берегти ресурс шатла.</p></div></article>
-<article class="chapter" id="chapter-4"><h3>Глава 4. За межами відомого</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene03.webp" alt="Айзек досліджує невідомі світи з борту автономного шатла" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 04</p><p>Понад пів року експедицій не приносять потрібного результату. Айзек переглядає маршрути й розуміє, що попередні дослідники майже не виходили за межі перших десяти світів у кожній гілці. Він вирушає туди, де ще не бували пошукові групи, і стикається з незвичайною аномалією двох планів.</p></div></article>
-<article class="chapter" id="chapter-5"><h3>Глава 5. Орбітальна споруда</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene04.webp" alt="Гігантський орбітальний промисловий комплекс над замерзлою планетою" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 05</p><p>На орбіті холодної планети Айзек виявляє гігантський комплекс, який виявляється не покинутою спорудою, а діючим промисловим поселенням. Він починає обережне дослідження, намагаючись зрозуміти призначення станції та знайти спосіб встановити контакт із її мешканцями.</p></div></article>
-<article class="chapter" id="chapter-6"><h3>Глава 6. Після аварії</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene05.webp" alt="Айзек знаходить людей біля уламків аварійного апарата на крижаній поверхні" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 06</p><p>Після аварії Айзек знаходить двох людей серед крижаного безлюддя. Допомога незнайомцям поступово відкриває йому правду про життя на планеті, орбітальний завод і кризу, що розколола місцеву цивілізацію.</p></div></article>
-<article class="chapter" id="chapter-7"><h3>Глава 7. Бранці</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene06.webp" alt="Айзек, Ліна та Іллар біля шатла на засніженій поверхні планети" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 07</p><p>Спроба дістатися поселення закінчується зрадою. Айзек, Ліна та Іллар опиняються в руках людей, які сподіваються обміняти полонених на продовольство. Поява Еви й реакція мешканців показують, наскільки добре всі розуміють, що чекає на бранців на орбіті.</p></div></article>
-<article class="chapter" id="chapter-8"><h3>Глава 8. Вирок</h3>
-<img src="../../images/books/isaac-hungry-worlds/scene07.webp" alt="Айзек, Ліна та Іллар перед судом орбітального комплексу" loading="lazy">
-<div class="chapter-copy"><p class="chapter-number">ГЛАВА 08</p><p>На орбітальному комплексі над Айзеком, Ліною та Ілларом влаштовують показовий суд. Вирок ухвалено заздалегідь, а виконати його збираються у шлюзовому відсіку. Айзек чекає слушної миті, щоб урятувати супутників і повернути їх на Нульовий план.</p></div></article>
+<h2>Ілюстрації</h2>
+<div class="illustration-grid">
+<figure><img src="../../images/books/isaac-hungry-worlds/cover.webp" alt="Обкладинка книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene01.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene02.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene03-first-flight.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene03.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene04.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene05.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene06.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<figure><img src="../../images/books/isaac-hungry-worlds/scene07.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
 </div>
 <a class="book-back" href="../books.html">← Повернутися до книг циклу</a>
 </div></section>
