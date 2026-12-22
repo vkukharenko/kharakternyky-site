@@ -36,6 +36,16 @@
 .sh-foot{margin-top:55px;padding-top:22px;border-top:1px solid var(--sh-line);color:var(--sh-muted);font-size:.9rem}
 .sh-foot a{color:var(--sh-gold)}
 @media(max-width:760px){.sh-wrap{padding:22px 16px 60px}.sh-status{grid-template-columns:repeat(2,1fr)}.sh-grid,.sh-flow{grid-template-columns:1fr}.sh-visual{padding:10px}.sh-specs th{width:40%}}
+
+.sh-gallery{margin:34px 0 42px}
+.sh-gallery h2{font-size:1.65rem;margin:0 0 16px}
+.sh-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sh-gallery figure{margin:0;overflow:hidden;border:1px solid var(--sh-line);border-radius:12px;background:var(--sh-panel)}
+.sh-gallery figure:first-child{grid-column:1/-1}
+.sh-gallery img{display:block;width:100%;height:auto;object-fit:contain;background:#080d12}
+.sh-gallery figcaption{padding:12px 15px;color:var(--sh-muted);font-size:.9rem}
+@media(max-width:760px){.sh-gallery-grid{grid-template-columns:1fr}.sh-gallery figure:first-child{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -72,6 +82,22 @@
 <figcaption>Схематична візуалізація силуету за авторським концептом. Це не інженерне креслення й не точне зображення всіх вузлів.</figcaption>
 </figure>
 </header>
+
+<section class="sh-gallery" aria-labelledby="sh-gallery-title">
+<p class="sh-kicker">ВІЗУАЛЬНИЙ АРХІВ</p>
+<h2 id="sh-gallery-title">Конструкція та вигляд шатла</h2>
+<div class="sh-gallery-grid">
+<figure><img src="../../images/technology/shuttle/shuttle-hero.webp" alt="Розвідувальний атмосферно-орбітальний шатл у польоті" loading="lazy"><figcaption>Загальний вигляд апарата — основна концептуальна ілюстрація.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-infographic.webp" alt="Інфографіка розвідувального шатла з основними характеристиками" loading="lazy"><figcaption>Загальна інфографіка та основні характеристики.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-views.webp" alt="Шатл у кількох проєкціях" loading="lazy"><figcaption>Зовнішній вигляд і проєкції корпусу.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-operating-modes.webp" alt="Режими польоту шатла: атмосфера, орбіта та посадка" loading="lazy"><figcaption>Основні режими експлуатації.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-cutaway.webp" alt="Внутрішнє компонування шатла у розрізі" loading="lazy"><figcaption>Внутрішнє компонування та відсіки.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-systems.webp" alt="Системи та обладнання шатла" loading="lazy"><figcaption>Системи, обладнання та життєзабезпечення.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-dimensions.webp" alt="Габаритні розміри розвідувального шатла" loading="lazy"><figcaption>Габаритні розміри апарата.</figcaption></figure>
+<figure><img src="../../images/technology/shuttle/shuttle-detail-panels.webp" alt="Деталі корпусу та конструктивні панелі шатла" loading="lazy"><figcaption>Деталі конструкції та окремі вузли.</figcaption></figure>
+</div>
+</section>
+
 
 <div class="sh-status">
 <div class="sh-stat"><strong>1–4</strong><span>члени екіпажу</span></div>
