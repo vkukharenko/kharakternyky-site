@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../css/books.css">
 <style>
 .book-hero{width:100%;max-width:1600px;margin:0 auto;position:relative;overflow:hidden;background:#080d13}
-.book-hero .hero-image{display:block;width:100%;height:auto;max-height:760px;object-fit:contain}
+.book-hero .hero-background{display:block;width:100%;height:clamp(320px,42vw,680px);background-color:#080d13;background-image:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.58)),url("../../images/books/isaac-hungry-worlds/hero.webp");background-position:center;background-size:cover;background-repeat:no-repeat}
 .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.58));color:#f0f2f4}
 .hero-overlay .series{font-size:clamp(12px,1.2vw,18px);letter-spacing:.22em;color:#d9b96e;margin:0 0 16px}
 .hero-overlay h1{font-size:clamp(42px,7vw,100px);line-height:1;margin:10px 0}
@@ -48,7 +48,7 @@
 </div></nav></header>
 <main>
 <section class="book-hero">
-<img src="../../images/books/isaac-hungry-worlds/cover.webp" alt="Обкладинка книги «Айзек — Голодні світи»" class="hero-image">
+<div class="hero-background" role="img" aria-label="Верхнє зображення книги «Айзек — Голодні світи»"></div>
 <div class="hero-overlay"><p class="series">ХАРАКТЕРНИКИ · ІСТОРІЇ СВІТІВ</p><h1>Айзек</h1><h2>Голодні світи</h2></div>
 </section>
 <section class="book-description"><div class="container">
