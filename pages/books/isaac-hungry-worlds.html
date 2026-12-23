@@ -65,16 +65,58 @@
 </div></section>
 <section class="book-gallery"><div class="container">
 <h2>Ілюстрації</h2>
-<div class="illustration-grid">
-<figure><img src="../../images/books/isaac-hungry-worlds/scene01.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene02.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene03-first-flight.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene03.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene04.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene05.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene06.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
-<figure><img src="../../images/books/isaac-hungry-worlds/scene07.webp" alt="Ілюстрація до книги «Айзек — Голодні світи»" loading="lazy"></figure>
+<div class="illustration-grid" id="isaac-illustrations" aria-live="polite">
+<p class="illustration-loading">Завантаження ілюстрацій…</p>
 </div>
+
+<script>
+(function () {
+  const grid = document.getElementById("isaac-illustrations");
+  if (!grid) return;
+
+  const apiUrl = "https://api.github.com/repos/vkukharenko/kharakternyky-site/contents/images/books/isaac-hungry-worlds";
+
+  fetch(apiUrl, { headers: { "Accept": "application/vnd.github+json" } })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Не вдалося отримати список файлів");
+      return response.json();
+    })
+    .then(function (files) {
+      const scenes = files
+        .filter(function (file) {
+          return file.type === "file" && /^scene.*\\d{2}.*\\.webp$/i.test(file.name);
+        })
+        .sort(function (a, b) {
+          return a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
+        });
+
+      grid.replaceChildren();
+
+      if (!scenes.length) {
+        const message = document.createElement("p");
+        message.textContent = "Ілюстрацій поки немає.";
+        grid.appendChild(message);
+        return;
+      }
+
+      scenes.forEach(function (file) {
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
+        image.src = file.download_url;
+        image.alt = "Ілюстрація до книги «Айзек — Голодні світи»: " + file.name;
+        image.loading = "lazy";
+        figure.appendChild(image);
+        grid.appendChild(figure);
+      });
+    })
+    .catch(function () {
+      grid.replaceChildren();
+      const message = document.createElement("p");
+      message.textContent = "Не вдалося завантажити список ілюстрацій. Спробуйте оновити сторінку пізніше.";
+      grid.appendChild(message);
+    });
+})();
+</script>
 <a class="book-back" href="../books.html">← Повернутися до книг циклу</a>
 </div></section>
 </main>
