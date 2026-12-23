@@ -84,7 +84,7 @@
     .then(function (files) {
       const scenes = files
         .filter(function (file) {
-          return file.type === "file" && /^scene.*\\d{2}.*\\.webp$/i.test(file.name);
+          return file.type === "file" && /^scene.*\d{2}.*\.webp$/i.test(file.name);
         })
         .sort(function (a, b) {
           return a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" });
