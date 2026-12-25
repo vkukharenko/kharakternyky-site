@@ -14,22 +14,5 @@
 <p class="reader-intro">The canonical text is currently available in Ukrainian only. Illustrations are provided separately on the book page.</p>
 <article id="reader-content" class="reader-content"><p>The English translation of Book 2 is not currently available. The Ukrainian original remains the canonical reading text.</p><p><a href="../../../pages/books/kharakternyky-2-read.html">Read the Ukrainian original</a></p></article></main>
 <!-- The English reading text is not published yet; do not load the Ukrainian source into this page. -->
-<!--
-<script>
-(async function(){
- const root=document.getElementById("reader-content");
- try{
-  const response=await fetch("kharakternyky-2-text/character-book-2-full-text.txt");if(!response.ok)throw Error("HTTP "+response.status);
-  const raw=(await response.text()).replace(/^\uFEFF/,"");root.replaceChildren();
-  for(const rawLine of raw.split(/\r?\n/)){
-   const line=rawLine.trim();if(!line)continue;
-   if(line==="* * *"||line==="---"){const hr=document.createElement("hr");hr.className="scene-break";root.appendChild(hr);continue;}
-   if(/^День\s+\d+\b/i.test(line)){const h=document.createElement("h2");h.textContent=line;root.appendChild(h);continue;}
-   if(line.startsWith("- ")&&line.length<220){const h=document.createElement("h3");h.textContent=line.slice(2);root.appendChild(h);continue;}
-   const p=document.createElement("p");p.textContent=line;root.appendChild(p);
-  }
- }catch(error){root.textContent="Не вдалося завантажити текст книги. Спробуйте оновити сторінку.";}
-})();
-</script>
--->
+
 </body></html>
