@@ -48,7 +48,7 @@
    for(const part of sections){
    if(part.day===-1){const heading=document.createElement("h3");heading.className="chapter-period";heading.textContent=part.title;list.appendChild(heading);continue;}
    const details=document.createElement("details");details.className="chapter-accordion";
-   const summary=document.createElement("summary");summary.textContent=part.epilogue?"Єпілог — Захоплення планети":part.title;
+   const summary=document.createElement("summary");summary.textContent=part.epilogue?"Epilogue — The Capture of the Planet":part.title;
    const images=document.createElement("div");images.className="day-images";details.append(summary,images);list.appendChild(details);
    details.addEventListener("toggle",()=>{if(details.open)list.querySelectorAll("details.chapter-accordion[open]").forEach(other=>{if(other!==details)other.open=false;});});
    const dayCode=String(part.day).padStart(3,"0");let n=1,misses=0,loaded=0;
