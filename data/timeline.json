@@ -1,0 +1,13 @@
+{
+  "updated": "Початкова редакція",
+  "events": [
+    {"id":"nairin-other-world","year_start":0,"year_end":10,"public_title":"Десять років у чужому світі","public_description":"Найрін проводить десять років у чужому селі."},
+    {"id":"great-loss","year_start":10,"year_end":10,"public_title":"Велика Втрата","public_description":"Після переселення до безпечного світу врятовані люди починають мимоволі повертатися порталами на план свого народження."},
+    {"id":"nairin-with-major","year_start":10,"year_end":15,"public_title":"П'ять років поруч із Майором","public_description":"Після Великої Втрати Найрін ще п'ять років живе поруч із Майором."},
+    {"id":"nairin-search-journey","year_start":15,"year_end":20,"public_title":"Пошуки рідного плану","public_description":"Найрін та його супутники вирушають у п'ятирічну подорож у пошуках рідного плану."},
+    {"id":"nairin-return","year":20,"public_title":"Повернення Найріна","public_description":"Найрін повертається на рідний Нульовий план — через двадцять років після початку ядерної війни."},
+    {"id":"mind-bracelet-development","year_start":18,"year_end":20,"public_title":"Розробка мислебраслетів","public_description":"Інженери досліджують мислезв'язок характерників і розробляють пристрої для звичайних людей."},
+    {"id":"first-mind-bracelet","year":20,"public_title":"Перший робочий мислебраслет","public_description":"З'являється перший мислебраслет, який дає звичайній людині змогу повноцінно користуватися мислезв'язком."},
+    {"id":"mass-mind-packet-network","year":25,"public_title":"Масове підключення до обміну мислепакетами","public_description":"Людей масово підключають до системи мислебраслетів для обміну мислепакетами."}
+  ]
+}
