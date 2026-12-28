@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таймлайн — Всесвіт «Характерники»</title>
+<meta name="description" content="Глобальна хронологія всесвіту «Характерники»: ключові події, епохи та розвиток технологій.">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.timeline-page{max-width:1000px;margin:0 auto;padding:70px 5% 110px}
+.timeline-intro{max-width:760px;margin-bottom:55px;color:#b9bdc2;font-size:1.12rem}
+.timeline-epoch{padding:24px 28px;margin-bottom:45px;border:1px solid #454c55;background:#101318}
+.timeline-epoch strong{display:block;font-size:1.35rem;font-weight:normal;color:#e8e8e8}
+.timeline-epoch p{margin:8px 0 0;color:#aeb3b9}
+.timeline-list{position:relative;margin:0;padding:0;list-style:none}
+.timeline-item{display:grid;grid-template-columns:125px 1fr;gap:25px;padding:27px 0;border-top:1px solid #292e35}
+.timeline-year{font-family:Arial,sans-serif;color:#d4b77a;font-size:1rem;letter-spacing:.04em}
+.timeline-event h2{margin:0 0 9px;font-size:1.45rem;font-weight:normal;color:#e8e8e8}
+.timeline-event p{margin:0;color:#aeb3b9;max-width:720px}
+.timeline-note{margin-top:50px;padding:22px 24px;border-left:2px solid #555d66;color:#9299a1;background:rgba(255,255,255,.025);font-size:.92rem}
+.timeline-status{color:#777f88;font: .8rem Arial,sans-serif;margin:25px 0}
+.timeline-error{padding:20px;border:1px solid #694c4c;color:#d9aaaa}
+@media(max-width:600px){.timeline-item{grid-template-columns:1fr;gap:8px}.timeline-year{font-size:.9rem}.timeline-page{padding-top:45px}}
+</style>
+</head>
+<body>
+<header class="inner-header">
+<nav class="nav">
+<a class="logo" href="../../index.html">ХАРАКТЕРНИКИ</a>
+<div class="nav-links">
+<a href="../books.html">Книги</a>
+<a class="active" href="../universe.html">Всесвіт</a>
+<a href="../technology.html">Технології</a>
+<a href="../characters.html">Персонажі</a>
+<a href="../gallery.html">Галерея</a>
+<a href="../author.html">Автор</a>
+</div>
+</nav>
+<div class="page-heading">
+<p class="eyebrow">ІСТОРІЯ ВСЕСВІТУ</p>
+<h1>Таймлайн</h1>
+<p class="subtitle">Ключові події, що формують історію світів і цивілізацій.</p>
+</div>
+</header>
+<main class="timeline-page">
+<p class="timeline-intro">Це загальна хронологія всесвіту «Характерники». Відлік ведеться від початку ядерної війни на Нульовому плані. Події окремих книг можуть мати власний відлік днів.</p>
+<div class="timeline-epoch"><strong>Рік 0</strong><p>Початок ядерної війни на Нульовому плані — точка відліку глобальної історії.</p></div>
+<p id="timeline-status" class="timeline-status">Завантаження хронології…</p>
+<ol id="timeline-list" class="timeline-list" aria-live="polite"></ol>
+<div class="timeline-note">Хронологія доповнюється. Якщо для події вказано приблизний період, це означає, що її точна дата поки не встановлена.</div>
+</main>
+<footer><p>© 2026 Володимир Кухаренко · Всесвіт «Характерники»</p></footer>
+<script>
+(async function(){
+ const status=document.getElementById('timeline-status');
+ const list=document.getElementById('timeline-list');
+ try{
+  const response=await fetch('../../data/timeline.json',{cache:'no-store'});
+  if(!response.ok) throw new Error('timeline data unavailable');
+  const data=await response.json();
+  const events=(data.events||[]).slice().sort((a,b)=>{
+   const ay=a.year ?? a.year_start ?? 0, by=b.year ?? b.year_start ?? 0;
+   return ay-by;
+  });
+  for(const event of events){
+   const item=document.createElement('li'); item.className='timeline-item';
+   const year=document.createElement('div'); year.className='timeline-year';
+   year.textContent=event.year!==undefined?'Рік '+event.year:
+    (event.year_start===event.year_end?'Близько '+event.year_start+' року':'Роки '+event.year_start+'–'+event.year_end);
+   const body=document.createElement('div'); body.className='timeline-event';
+   const heading=document.createElement('h2'); heading.textContent=event.public_title;
+   const description=document.createElement('p'); description.textContent=event.public_description;
+   body.append(heading,description); item.append(year,body); list.append(item);
+  }
+  status.textContent='Хронологію завантажено · '+(data.updated||'');
+ }catch(error){
+  status.className='timeline-error';
+  status.textContent='Не вдалося завантажити хронологію. Спробуйте оновити сторінку пізніше.';
+ }
+})();
+</script>
+</body>
+</html>
